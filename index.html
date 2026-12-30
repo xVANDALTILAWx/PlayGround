@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <meta name="theme-color" content="#101510">
+  <title>Ashenreach — The Drowned Crown</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main id="game-shell">
+    <canvas id="game" aria-label="Ashenreach fantasy adventure game"></canvas>
+    <div class="vignette"></div>
+    <header class="topbar">
+      <div class="brand"><div class="sigil">✦</div><div><span class="eyebrow">A TALE OF THE VEIL</span><strong>ASHENREACH</strong></div></div>
+      <div class="location"><span class="location-dot"></span><span id="location-name">THE ASHEN WILDS</span><i>•</i><span id="time-name">DUSK</span></div>
+      <button id="map-button" class="icon-button" aria-label="Toggle map" title="Map (M)">⌖</button>
+    </header>
+    <section class="hud-left">
+      <div class="hero-card"><div class="portrait">✦</div><div class="hero-meta"><strong>WANDERER</strong><span>VEIL-TOUCHED · LV <b id="level">1</b></span></div><div class="coin">◈ <span id="gold">12</span></div></div>
+      <div class="meter"><span class="meter-label">VITALITY</span><div class="track"><i id="health-fill" class="health-fill"></i></div><b id="health-text">100 / 100</b></div>
+      <div class="meter mana-meter"><span class="meter-label">WILL</span><div class="track"><i id="mana-fill" class="mana-fill"></i></div><b id="mana-text">60 / 60</b></div>
+      <div class="xp-track"><i id="xp-fill"></i></div>
+    </section>
+    <section class="quest-card"><div class="quest-heading"><span>✧ &nbsp;CHRONICLE</span><span class="quest-count">ACT I</span></div><h2>The Drowned Crown</h2><p id="quest-text">Seek the moonlit shrine. Three lost sigils bind the Veil.</p><div class="objective"><span class="objective-mark">◇</span><span id="objective-text">Explore the wilds and find a sealed gate</span></div></section>
+    <div class="minimap-frame"><div class="minimap-title">ASHENREACH <span>NORTH ↑</span></div><canvas id="minimap" width="180" height="130"></canvas><div class="map-legend"><i></i> YOU <i class="legend-gate"></i> GATE</div></div>
+    <div id="boss-bar" class="boss-bar hidden"><div><span id="boss-name">THE HOLLOW WARDEN</span><b id="boss-health-label">100%</b></div><div class="boss-track"><i id="boss-fill"></i></div></div>
+    <div class="bottom-left"><div class="weapon"><span class="weapon-icon">⚔</span><div><small>WIELDED</small><strong>VEILBLADE</strong></div><kbd>SPACE</kbd></div><div class="ability"><span>✧</span><div><small>VEIL BURST</small><strong>ARCANE PULSE</strong></div><kbd>Q</kbd></div></div>
+    <div class="bottom-right"><div class="hint" id="hint"><kbd>E</kbd><span>INTERACT</span></div><div class="controls"><kbd>WASD</kbd> MOVE <b>·</b> <kbd>SPACE</kbd> STRIKE <b>·</b> <kbd>Q</kbd> SPELL</div></div>
+    <div id="toast" class="toast"></div>
+    <div id="dialogue" class="dialogue hidden"><div class="dialogue-sigil">✦</div><div><span id="speaker">THE CHRONICLER</span><p id="dialogue-text"></p></div><button id="dialogue-close">×</button></div>
+    <div id="map-overlay" class="map-overlay hidden"><div class="map-panel"><button id="map-close">×</button><span class="eyebrow">YOUR JOURNEY</span><h2>THE ASHEN WILDS</h2><canvas id="bigmap" width="760" height="500"></canvas><p>Gold roads connect forgotten places. Follow the stars to find what the dark has taken.</p></div></div>
+    <div id="start-screen" class="start-screen"><div class="start-content"><div class="start-emblem">✧</div><span class="eyebrow">A VEILBOUND CHRONICLE</span><h1>ASHEN<span>REACH</span></h1><p class="subtitle">THE DROWNED CROWN</p><div class="ornament"><i></i> ✦ <i></i></div><p class="intro">At the world's edge, the old moon has begun to bleed.<br>Find the lost sigils. Hold back the night.</p><button id="begin">ENTER THE WILDS <span>→</span></button><div class="start-controls">WASD TO MOVE &nbsp;·&nbsp; SPACE TO STRIKE &nbsp;·&nbsp; Q TO CAST</div></div><div class="start-art"><div class="moon"></div><div class="mountains back"></div><div class="mountains front"></div><div class="start-tree tree-one">♠</div><div class="start-tree tree-two">♠</div><div class="start-road"></div><div class="start-figure">⚔</div></div></div>
+    <div id="death-screen" class="death-screen hidden"><div class="start-emblem">☾</div><span class="eyebrow">THE VEIL CLAIMS ANOTHER</span><h2>FALLEN, NOT FORGOTTEN</h2><p>The wilds will remember your name.</p><button id="respawn">RISE AGAIN</button></div>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
